@@ -1,0 +1,353 @@
+{% extends 'app/layout/private_layout.html' %}
+
+{% load custom_tags %}
+
+{% block title %}Academic Year List{% endblock title %}
+
+{% block content %}
+        <!-- Header Section -->
+        <div class="mb-8 animate-fade-in">
+            <h1 class="mb-2 text-3xl font-bold text-transparent md:text-4xl bg-gradient-to-r from-gray-900 to-gray-700 dark:from-gray-100 dark:to-gray-300 bg-clip-text">
+                Répertoire des Employés
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400">Gérez votre équipe avec style et efficacité</p>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="@container p-6 mb-6 border border-gray-100 shadow-lg dark:border-gray-900 bg-white/80 dark:bg-gray-800 backdrop-blur-sm rounded-2xl shadow-gray-200/50 dark:shadow-gray-950/25 animate-slide-down">
+            <div class="grid grid-cols-1 gap-4 @sm:grid-cols-2 @md:grid-cols-2 @lg:grid-cols-4">
+                <!-- Search Bar -->
+                <div class="@sm:col-span-2 @md:col-span-2 @lg:col-span-4 @xl:col-span-2">
+                    <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Rechercher</label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="Rechercher par nom, email ou poste..."
+                            class="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-sm"
+                        >
+                        <svg class="absolute w-4 h-4 text-gray-400 left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Department Filter -->
+                <div class="@sm:col-span-2 @md:col-span-2 @lg:col-span-2 @xl:col-span-1">
+                    <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Département</label>
+                    <select class="w-full px-3 py-2.5 dark:bg-gray-800 border border-gray-300 dark:border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-sm">
+                        <option value="">Tous les départements</option>
+                        <option value="engineering">Ingénierie</option>
+                        <option value="design">Design</option>
+                        <option value="product">Produit</option>
+                        <option value="analytics">Analytique</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="sales">Ventes</option>
+                    </select>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="@sm:col-span-2 @md:col-span-2 @lg:col-span-2 @xl:col-span-1">
+                    <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Statut</label>
+                    <select class="w-full px-3 py-2.5 dark:bg-gray-800 border border-gray-300 dark:border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-sm">
+                        <option value="">Tous les statuts</option>
+                        <option value="active">Actif</option>
+                        <option value="away">Absent</option>
+                        <option value="offline">Hors ligne</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quick Filters -->
+            <div class="flex flex-wrap gap-2 mt-4">
+                <span class="mr-2 text-xs text-gray-500 dark:text-gray-300">Filtres rapides:</span>
+                <button class="px-3 py-1 text-xs font-medium text-blue-700 transition-colors duration-200 bg-blue-100 rounded-full dark:text-blue-300 dark:bg-blue-950 dark:hover:bg-blue-900 hover:bg-blue-200">
+                    Nouveaux employés
+                </button>
+                <button class="px-3 py-1 text-xs font-medium text-gray-700 transition-colors duration-200 bg-gray-100 rounded-full dark:text-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 hover:bg-gray-200">
+                    Télétravail
+                </button>
+                <button class="px-3 py-1 text-xs font-medium text-gray-700 transition-colors duration-200 bg-gray-100 rounded-full dark:text-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 hover:bg-gray-200">
+                    Managers
+                </button>
+                <button class="px-3 py-1 text-xs font-medium text-gray-700 transition-colors duration-200 bg-gray-100 rounded-full dark:text-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 hover:bg-gray-200">
+                    Temps plein
+                </button>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-hidden bg-white border border-gray-100 shadow-xl dark:border-gray-600 dark:bg-gray-800 rounded-2xl shadow-gray-200 dark:shadow-gray-800/50 animate-slide-in">
+            <!-- Table Header Actions -->
+            <div class="@container px-6 py-4 border-b border-gray-100 dark:border-gray-700 bg-gradient-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-900/50">
+                <div class="flex @3xs:flex-col items-start justify-between gap-4 @2xl:flex-row @md:items-center">
+                    <div class="flex items-center self-start gap-3">
+                        <div class="w-2 h-8 rounded-full bg-gradient-to-b from-blue-500 to-purple-600 animate-pulse-slow"></div>
+                        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-200">Membres de l'équipe</h2>
+                        <span class="px-3 py-1 text-sm font-medium text-blue-800 rounded-full bg-gradient-to-r from-blue-100 to-purple-100">
+                            12 Actifs
+                        </span>
+                    </div>
+                    <div class="flex items-center self-end gap-2">
+                        <button class="px-4 py-2 text-sm font-medium text-gray-700 transition-all duration-200 bg-white border border-gray-300 rounded-lg dark:text-gray-300 dark:bg-gray-800 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <svg class="w-4 h-4 inline mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Exporter
+                        </button>
+                        <button class="px-4 py-2 text-sm font-medium text-white transition-all duration-200 transform rounded-lg shadow-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 hover:scale-105 hover:shadow-xl focus:ring-2 focus:ring-blue-500">
+                            <svg class="w-4 h-4 inline mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            Ajouter un membre
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="px-6 py-3 border-b border-gray-100 dark:border-gray-700 bg-gradient-to-r from-gray-50 to-gray-100/50 dark:from-gray-800 dark:to-cyan-700/50">
+                <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+                    <div class="text-center">
+                        <p class="text-xs text-gray-600 dark:text-gray-300">Total employés</p>
+                        <p class="text-lg font-semibold text-teal-600 dark:text-teal-400">24</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs text-gray-600 dark:text-gray-300">Actifs aujourd'hui</p>
+                        <p class="text-lg font-semibold text-green-600 dark:text-green-400">12</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs text-gray-600 dark:text-gray-300">En congés</p>
+                        <p class="text-lg font-semibold text-yellow-600 dark:text-yellow-400">3</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs text-gray-600 dark:text-gray-300">Nouveaux ce mois</p>
+                        <p class="text-lg font-semibold text-blue-600 dark:text-blue-400">2</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Table Wrapper -->
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+                            <th class="px-6 py-4 text-left">
+                                <input type="checkbox" class="text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            </th>
+                            <th class="px-6 py-4 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase dark:text-gray-300">
+                                <div class="flex items-center gap-2 cursor-pointer hover:text-gray-900">
+                                    Employé
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="hidden px-6 py-4 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase dark:text-gray-300 sm:table-cell ">Poste</th>
+                            <th class="hidden px-6 py-4 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase dark:text-gray-300 md:table-cell ">Département</th>
+                            <th class="hidden px-6 py-4 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase dark:text-gray-300 lg:table-cell ">Localisation</th>
+                            <th class="px-6 py-4 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase dark:text-gray-300">Statut</th>
+                            <th class="px-6 py-4 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase dark:text-gray-300">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100 dark:bg-gray-800 dark:divide-gray-700">
+                        <tr class="transition-all duration-200 hover:bg-gradient-to-r hover:from-blue-50/50 dark:hover:from-gray-700/50 hover:to-purple-50/50 dark:hover:to-cyan-700/50 group">
+                            <td class="px-6 py-2">
+                                <input type="checkbox" class="text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            </td>
+                            <c-table.cell primary='Aly Cisse' secondary='alycisse473@gmail.com'>
+                                <c-slot name='avatar'>
+                                    <div class="flex items-center justify-center w-8 h-8 text-sm font-semibold text-white rounded-full shadow-lg bg-gradient-to-br from-blue-500 to-purple-600">
+                                        SA
+                                    </div>
+                                    <div class="absolute w-4 h-4 bg-green-500 border-2 border-white rounded-full -bottom-1 -right-1"></div>          
+                                </c-slot>
+                            </c-table.cell>
+                            <c-table.cell icon='location' primary='Developpeure' secondary='Full-stack'/>
+                            <td class="hidden px-6 py-4 whitespace-nowrap md:table-cell">
+                                <span class="inline-flex px-3 py-1 text-xs font-medium text-blue-800 bg-blue-100 rounded-full">Ingénierie</span>
+                            </td>
+                            <c-table.cell icon='location' secondary='Conakry, Guinee'/>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    <div class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1.5 animate-pulse"></div>
+                                    En ligne
+                                </span>
+                            </td>
+                            <c-table.cell.actions>
+                                <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg dark:text-gray-300 hover:text-blue-600 hover:bg-blue-50" title="Voir le profil">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                                <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg dark:text-gray-300 hover:text-blue-600 hover:bg-blue-50" title="Modifier">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                    </svg>
+                                </button>
+                                <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg dark:text-gray-300 hover:text-red-600 hover:bg-red-50" title="Supprimer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </c-table.cell.actions>
+                        </tr>
+                                                <tr class="transition-all duration-200 hover:bg-gradient-to-r hover:from-blue-50/50 dark:hover:from-gray-700/50 hover:to-purple-50/50 dark:hover:to-cyan-700/50 group">
+                            <td class="px-6 py-4">
+                                <input type="checkbox" class="text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="relative flex-shrink-0 w-12 h-12">
+                                        <div class="flex items-center justify-center w-12 h-12 text-sm font-semibold text-white rounded-full shadow-lg bg-gradient-to-br from-blue-500 to-purple-600">
+                                            SA
+                                        </div>
+                                        <div class="absolute w-4 h-4 bg-green-500 border-2 border-white rounded-full -bottom-1 -right-1"></div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-sm font-semibold text-gray-900 dark:text-gray-100">Sophie Anderson</div>
+                                        <div class="text-sm text-gray-500 dark:text-gray-300">sophie.anderson@entreprise.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="hidden px-6 py-4 whitespace-nowrap sm:table-cell">
+                                <div class="text-sm font-medium text-gray-900 dark:text-gray-100">Développeuse Senior</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-300">Full-stack</div>
+                            </td>
+                            <td class="hidden px-6 py-4 whitespace-nowrap md:table-cell">
+                                <span class="inline-flex px-3 py-1 text-xs font-medium text-blue-800 bg-blue-100 rounded-full">Ingénierie</span>
+                            </td>
+                            <td class="hidden px-6 py-4 text-sm text-gray-500 dark:text-gray-300 whitespace-nowrap lg:table-cell">
+                                <div class="flex items-center gap-1">
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    Paris, France
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    <div class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1.5 animate-pulse"></div>
+                                    En ligne
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-center whitespace-nowrap">
+                                <div class="flex items-center justify-center gap-1">
+                                    <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg hover:text-blue-600 hover:bg-blue-50" title="Voir le profil">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg hover:text-blue-600 hover:bg-blue-50" title="Modifier">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg hover:text-red-600 hover:bg-red-50" title="Supprimer">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer -->
+            <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-500 bg-gradient-to-r from-gray-50 to-gray-100/50 dark:from-gray-900 dark:to-gray-800">
+                <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                        Affichage de <span class="font-medium text-gray-900 dark:text-gray-400">1 à 4</span> sur <span class="font-medium text-gray-900 dark:text-gray-400">12</span> résultats
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="px-3 py-2 text-sm font-medium text-gray-500 transition-all duration-200 bg-white border border-gray-300 rounded-lg dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-50 hover:text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-white transition-all duration-200 border border-transparent rounded-lg shadow-lg bg-gradient-to-r from-blue-600 to-purple-600">
+                            1
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-gray-500 transition-all duration-200 bg-white border border-gray-300 rounded-lg dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-50 hover:text-gray-700">
+                            2
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-gray-500 transition-all duration-200 bg-white border border-gray-300 rounded-lg dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-50 hover:text-gray-700">
+                            3
+                        </button>
+                        <button class="px-3 py-2 text-sm font-medium text-gray-500 transition-all duration-200 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Floating Button -->
+        <div class="fixed bottom-8 right-8">
+            <button class="flex items-center justify-center text-white transition-all duration-200 transform rounded-full shadow-2xl w-14 h-14 bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-3xl hover:scale-110 group">
+                <svg class="w-6 h-6 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+            </button>
+        </div>
+        <br>
+        <hr class="p-10">
+        <br>
+        <c-table>
+            <c-slot name="header">
+                <i class="fas fa-exce"></i>
+                <c-table.header-title title_text='Annees Academiques' title_icon='fa-users' title_badge='actifs'>
+                    <c-button text='Exporter en PDF' icon='file-pdf'/>
+                    <c-button text='Exporter en Excel' icon='file-excel' variant='secondary'/>
+                    <c-button text='Ajouter un nouveau membre' icon='plus' variant='primary'/>
+                </c-table.header-title>
+                <c-table.header-stats/>
+            </c-slot>
+            <c-slot name="labels">
+                <th class="px-6 py-4 text-left">
+                    <input type="checkbox" class="text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                </th>
+                <c-table.label name='id' text_align='text-left'/>
+                <c-table.label name='Name' text_align='text-left'/>
+                <c-table.label name='start year' text_align='text-left' sm='hidden'/>
+                <c-table.label name='end year' text_align='text-left' sm='hidden'/>
+                <c-table.label name='Current' text_align='text-left' sm='hidden'/>
+                <c-table.label name='Action' text_align='text-center'/>
+            </c-slot>
+            <c-slot name="body">
+                {% for obj in years %}
+                    <tr class="py-1 transition-all duration-200 hover:bg-gradient-to-r hover:from-blue-50/50 dark:hover:from-gray-700/50 hover:to-purple-50/50 dark:hover:to-cyan-700/50 group">
+                        <td class="px-6 py-2">
+                            <input type="checkbox" class="table-check">
+                        </td>
+                        <c-table.cell secondary='{{ obj.id }}'/>
+                        <c-table.cell secondary='{{ obj.name }}'/>
+                        <c-table.cell secondary='{{ obj.start_year }}' sm='hidden'/>
+                        <c-table.cell secondary='{{ obj.end_year }}' sm='hidden'/>
+                        <c-table.cell secondary='{{ obj.is_current }}' sm='hidden'/>
+                        <c-table.cell.actions>
+                            <c-table.cell.action/>
+                            <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg dark:text-gray-300 hover:text-blue-600 hover:bg-blue-50" title="Modifier">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                </svg>
+                            </button>
+                            <button class="p-2 text-gray-400 transition-all duration-200 rounded-lg dark:text-gray-300 hover:text-red-600 hover:bg-red-50" title="Supprimer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </c-table.cell.actions>
+                    </tr>
+                {% endfor %}
+            </c-slot>
+        </c-table>
+{% endblock content %}
+
+    

@@ -1,34 +1,160 @@
+{% load custom_tags %}
 {% load static tailwind_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Django Tailwind</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="{% block meta_description %}{% endblock %}">
+    <title>{% block title %}{% endblock %} | YourBrand</title>
     <link rel="stylesheet" href="{% static 'fontawesome/css/all.css' %}">
+    <link rel="stylesheet" href="{% static 'css/unpoly.min.css' %}">
+    <style>
+        up-modal-box{
+            border-radius: 12px;
+            padding: 0;
+        }
+        /* Styles pour le toggle de thème avec transition fluide */
+        .theme-transition * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        .toggle-circle {
+            transition: transform 0.3s ease;
+        }
+        .dark .toggle-circle {
+            transform: translateX(calc(100% + 5px));
+        }
+        .hero-pattern{
+            
+        }
+    </style>
     {% tailwind_css %}
-</head>
 
-<body class="bg-gray-50 text-black font-serif leading-normal tracking-normal">
-
-    <div class="toast toast-top toast-center">
-        <div class="alert alert-info">
-            <span class="text-gray-50 bg-secondary">Hello from daisyUi 👋</span>
-        </div>
-    </div>
-
-<div class="container mx-auto">
-    <section class="flex items-center justify-center h-screen">
-        <h1 class="text-5xl text-primary">Django + Tailwind = ❤️</h1>
-    <div class="card shadow-md">
-        <div class="card-body">
-            <i class="far fa-heart"></i>
-            <div class="card-content">I am a card content</div>
-        </div>
-    </div>
-</div>
-</section>
+    <script src="{% static 'js/unpoly.min.js' %}"></script>
+    <script src="{% static 'js/cdn.min.js' %}"></script>
+    <!-- Alpine.js -->
     
+    {% block extra_head %}{% endblock %}
+</head>
+<body 
+    class="min-h-screen font-sans antialiased text-gray-900 transition-colors duration-200 bg-gray-200 theme-transition dark:bg-gray-900 dark:text-gray-100"
+>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="z-50 px-4 py-2 text-white rounded-md sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-brand-600">
+        Skip to main content
+    </a>
+
+    <!-- Main Layout Container -->
+    <div id="layout" class="flex flex-col min-h-screen">
+        {% block layout %}{% endblock %}
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed z-50 space-y-2 top-4 right-4" x-data="toastManager()">
+        <template x-for="toast in toasts" :key="toast.id">
+            <div x-show="toast.show" 
+                 x-transition:enter="transform ease-out duration-300 transition"
+                 x-transition:enter-start="translate-y-2 opacity-0 sm:translate-y-0 sm:translate-x-2"
+                 x-transition:enter-end="translate-y-0 opacity-100 sm:translate-x-0"
+                 x-transition:leave="transition ease-in duration-100"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 class="w-full max-w-sm overflow-hidden bg-white rounded-lg shadow-lg pointer-events-auto dark:bg-gray-800 ring-1 ring-black ring-opacity-5">
+                <div class="p-4">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <i :class="toast.icon" class="text-xl" :class="toast.color"></i>
+                        </div>
+                        <div class="ml-3 w-0 flex-1 pt-0.5">
+                            <p class="text-sm font-medium text-gray-900 dark:text-gray-100" x-text="toast.title"></p>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400" x-text="toast.message"></p>
+                        </div>
+                        <div class="flex flex-shrink-0 ml-4">
+                            <button @click="removeToast(toast.id)" class="inline-flex text-gray-400 rounded-md hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Theme toggle functionality (vanilla JS)
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const osPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && osPrefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        });
+
+        function toggleTheme() {
+
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Émettre un événement pour que Alpine.js réagisse
+            window.dispatchEvent(new CustomEvent('themeChanged', { detail: { dark: isDark } }));
+        }
+
+        // Keyboard shortcut support
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 't') {
+                toggleTheme();
+            }
+        });
+
+        // Injecter la fonction globale dans Alpine
+        window.toggleTheme = toggleTheme;
+
+        // Toast Manager
+        function toastManager() {
+            return {
+                toasts: [],
+                addToast(type, title, message) {
+                    const id = Date.now();
+                    const iconMap = {
+                        success: { icon: 'fas fa-check-circle', color: 'text-green-500' },
+                        error: { icon: 'fas fa-exclamation-circle', color: 'text-red-500' },
+                        warning: { icon: 'fas fa-exclamation-triangle', color: 'text-yellow-500' },
+                        info: { icon: 'fas fa-info-circle', color: 'text-blue-500' }
+                    };
+                    
+                    const toast = {
+                        id,
+                        type,
+                        title,
+                        message,
+                        show: true,
+                        ...iconMap[type]
+                    };
+                    
+                    this.toasts.push(toast);
+                    
+                    setTimeout(() => {
+                        this.removeToast(id);
+                    }, 5000);
+                },
+                removeToast(id) {
+                    const index = this.toasts.findIndex(toast => toast.id === id);
+                    if (index > -1) {
+                        this.toasts[index].show = false;
+                        setTimeout(() => {
+                            this.toasts.splice(index, 1);
+                        }, 300);
+                    }
+                }
+            }
+        }
+    </script>
+    
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
+
+

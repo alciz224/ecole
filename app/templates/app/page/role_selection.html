@@ -1,0 +1,178 @@
+<!-- interface/base_ui/templates/base/role_selection.html -->
+{% extends 'app/layout/private_layout.html' %}
+
+{% block title %}Sélection du Rôle - GUISchool{% endblock %}
+
+{% block page_title %}Sélection du rôle{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="p-6 bg-white shadow-sm dark:bg-gray-800 rounded-xl" up-main>
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <div class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-primary-100 dark:bg-primary-900/30">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                </svg>
+            </div>
+            <h2 class="mt-4 text-2xl font-bold text-gray-900 dark:text-white">Sélectionnez votre rôle</h2>
+            <p class="mt-2 text-gray-600 dark:text-gray-400">Choisissez le profil qui correspond à votre utilisation de la plateforme</p>
+        </div>
+
+        <!-- Role Cards -->
+        <form method="post" id="roleForm" x-data="{ selectedRole: '', selectRole(role) {
+            this.selectedRole = role}}" class="@container">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 @lg:grid-cols-2 @3xl:grid-cols-3 gap-6 mb-8">
+                {% if 'admin' in available_roles %}
+                <!-- Admin Card -->
+                <div class="p-6 transition-all duration-200 border-2 border-gray-200 cursor-pointer role-card dark:border-gray-700 rounded-xl hover:border-primary-300 dark:hover:border-primary-500" 
+                     :class="selectedRole === 'admin' ? 'border-primary-500 dark:border-primary-500 ring-2 ring-primary-500 ring-opacity-50' : ''"
+                     @click="selectedRole='admin'">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/30">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900 dark:text-white">Administrateur Système</h3>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Gestion globale du système</p>
+                            <span x-text="selectedRole">h</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if 'school_admin' in available_roles %}
+                <!-- School Admin Card -->
+                <div class="p-6 transition-all duration-200 border-2 border-gray-200 cursor-pointer role-card dark:border-gray-700 rounded-xl hover:border-primary-300 dark:hover:border-primary-500" 
+                     :class="selectedRole === 'school_admin' ? 'border-primary-500 dark:border-primary-500 ring-2 ring-primary-500 ring-opacity-50' : ''"
+                     @click="selectRole('school_admin')">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/30">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900 dark:text-white">Administrateur École</h3>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Gestion de l'établissement</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if 'teacher' in available_roles %}
+                <!-- Teacher Card -->
+                <div class="p-6 transition-all duration-200 border-2 border-gray-200 cursor-pointer role-card dark:border-gray-700 rounded-xl hover:border-secondary-300 dark:hover:border-secondary-500" 
+                     :class="selectedRole === 'teacher' ? 'border-secondary-500 dark:border-secondary-500 ring-2 ring-primary-500 ring-opacity-50' : ''"
+                     @click="selectRole('teacher')">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-secondary-100 dark:bg-secondary-900/30">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900 dark:text-white">Enseignant</h3>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Gestion des classes et notes</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if 'student' in available_roles %}
+                <!-- Student Card -->
+                <div class="p-6 transition-all duration-200 border-2 border-gray-200 cursor-pointer role-card dark:border-gray-700 rounded-xl hover:border-pink-400 dark:hover:border-teal-500" 
+                     :class="selectedRole === 'student' ? 'border-accent-500 dark:border-accent-500 ring-2 ring-primary-500 ring-opacity-50' : ''"
+                     @click="selectRole('student')">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-accent-100 dark:bg-accent-900/30">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900 dark:text-white">Élève</h3>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Consultation des résultats</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if 'parent' in available_roles %}
+                <!-- Parent Card -->
+                <div class="p-6 transition-all duration-200 border-2 border-gray-200 cursor-pointer role-card dark:border-gray-700 rounded-xl hover:border-purple-300 dark:hover:border-purple-500" 
+                     :class="selectedRole === 'parent' ? 'border-purple-500 dark:border-purple-500 ring-2 ring-primary-500 ring-opacity-50' : ''"
+                     @click="selectRole('parent')">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center w-12 h-12 bg-purple-100 rounded-full dark:bg-purple-900/30">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900 dark:text-white">Parent</h3>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Suivi de la scolarité</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <input type="hidden" id="selectedRole" name="role" x-model="selectedRole">
+            <div class="flex justify-center">
+                <button type="submit" 
+                        :disabled="!selectedRole"
+                        :class="selectedRole ? 
+                                'bg-primary-600 hover:bg-primary-700 text-white cursor-pointer' : 
+                                'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'"
+                        class="px-6 py-3 font-medium transition-colors rounded-lg">
+                    Continuer
+                </button>
+            </div>
+        </form>
+
+        <!-- Info Section -->
+        <div class="pt-6 mt-8 border-t border-gray-200 dark:border-gray-700">
+            <div class="flex items-center justify-center">
+                <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="ml-2 text-sm text-gray-600 dark:text-gray-400">
+                    Vous pourrez changer de rôle à tout moment depuis le menu utilisateur
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block extra_js %}
+{% comment %} <script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('roleSelection', () => ({
+        selectedRole: '',
+        selectRole(role) {
+            this.selectedRole = role;
+            alert("ok");
+        }
+        
+    }));
+});
+</script>   {% endcomment %}
+{% endblock extra_js %}
+    

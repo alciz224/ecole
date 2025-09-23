@@ -1,0 +1,165 @@
+{% extends 'app/layout/public_layout.html' %}
+
+{% block title %}Connexion - GUISchool{% endblock %}
+
+{% block extra_head %}
+<!-- Load Alpine.js in the head with defer -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-screen px-4 py-12 sm:px-6 lg:px-8 hero-pattern">
+    <div class="w-full max-w-md space-y-8">
+        <div class="overflow-hidden bg-white shadow-xl dark:bg-gray-800 rounded-2xl">
+            <div class="p-6 text-center bg-gradient-to-r from-primary-500 to-secondary-500">
+                <h2 class="text-3xl font-bold text-white">GUISchool</h2>
+                <p class="mt-2 text-white/80">Bienvenue sur votre plateforme d'apprentissage</p>
+            </div>
+            
+            <!-- Wrap tabs and forms in Alpine container with x-init to handle Unpoly -->
+            <div 
+                x-data="{ activeTab: 'login' }" 
+                x-init="
+                    // Initialize when component loads normally
+                    document.addEventListener('alpine:initialized', () => {
+                        // Alpine is ready
+                    });
+                    
+                    // Re-initialize when loaded via Unpoly
+                    document.addEventListener('up:fragment:inserted', (event) => {
+                        if (event.target.contains($el)) {
+                            Alpine.initTree($el);
+                        }
+                    });
+                "
+            >
+                <div class="flex border-b border-gray-200 dark:border-gray-700">
+                    <button 
+                        @click="activeTab = 'login'" 
+                        class="w-1/2 py-3 font-medium text-center transition-colors"
+                        :class="activeTab === 'login' 
+                            ? 'text-primary-600 dark:text-primary-400 border-b-2 border-primary-500' 
+                            : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'"
+                    >
+                        Connexion
+                    </button>
+                    <button 
+                        @click="activeTab = 'register'" 
+                        class="w-1/2 py-3 font-medium text-center transition-colors"
+                        :class="activeTab === 'register' 
+                            ? 'text-primary-600 dark:text-primary-400 border-b-2 border-primary-500' 
+                            : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'"
+                    >
+                        Inscription
+                    </button>
+                </div>
+                
+                <!-- Messages -->
+                {% if messages %}
+                    <div class="px-6 pt-4">
+                        {% for message in messages %}
+                            <div class="rounded-lg p-4 {% if message.tags %}bg-{{ message.tags }}-50 border border-{{ message.tags }}-200 text-{{ message.tags }}-800 dark:bg-{{ message.tags }}-900/20 dark:border-{{ message.tags }}-800 dark:text-{{ message.tags }}-200{% endif %}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <!-- Login Form -->
+                <div x-show="activeTab === 'login'" class="p-6">
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        <input type="hidden" name="form_type" value="login">
+                        
+                        <div>
+                            <label for="login_username" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Nom d'utilisateur ou Email</label>
+                            <input type="text" id="login_username" name="login_username" required class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="Votre nom d'utilisateur ou email">
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="login_password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Mot de passe</label>
+                                <a href="{% url 'app:password_reset' %}" class="text-sm text-primary-600 dark:text-primary-400 hover:text-primary-500">Mot de passe oublié?</a>
+                            </div>
+                            <input type="password" id="login_password" name="login_password" required class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="••••••••">
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input id="remember_me" name="remember_me" type="checkbox" class="w-4 h-4 border-gray-300 rounded text-primary-600 focus:ring-primary-500">
+                            <label for="remember_me" class="block ml-2 text-sm text-gray-700 dark:text-gray-300">Se souvenir de moi</label>
+                        </div>
+                        
+                        <div>
+                            <button type="submit" class="flex justify-center w-full px-4 py-3 text-sm font-medium text-white transition-colors border border-transparent rounded-lg shadow-sm bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                Se connecter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Register Form -->
+                <div x-show="activeTab === 'register'" class="p-6">
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        <input type="hidden" name="form_type" value="register">
+                        
+                        <div>
+                            <label for="register_username" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Nom d'utilisateur</label>
+                            <input type="text" id="register_username" name="register_username" required class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="Votre nom d'utilisateur">
+                        </div>
+                        
+                        <div>
+                            <label for="register_email" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Adresse e-mail</label>
+                            <input type="email" id="register_email" name="register_email" required class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="votre@email.com">
+                        </div>
+                        
+                        <div>
+                            <label for="register_first_name" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Prénom</label>
+                            <input type="text" id="register_first_name" name="register_first_name" class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="Votre prénom">
+                        </div>
+                        
+                        <div>
+                            <label for="register_last_name" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Nom</label>
+                            <input type="text" id="register_last_name" name="register_last_name" class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="Votre nom">
+                        </div>
+                        
+                        <div>
+                            <label for="register_password" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Mot de passe</label>
+                            <input type="password" id="register_password" name="register_password" required class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="••••••••">
+                        </div>
+                        
+                        <div>
+                            <label for="register_confirm_password" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Confirmer le mot de passe</label>
+                            <input type="password" id="register_confirm_password" name="register_confirm_password" required class="w-full px-4 py-2 transition-colors border border-gray-300 rounded-lg dark:border-gray-600 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white" placeholder="••••••••">
+                        </div>
+                        
+                        <div>
+                            <button type="submit" class="flex justify-center w-full px-4 py-3 text-sm font-medium text-white transition-colors border border-transparent rounded-lg shadow-sm bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                Créer un compte
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-sm text-center text-gray-500 dark:text-gray-400">
+            <p>© 2023 GUISchool. Tous droits réservés.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Add these styles and scripts for Unpoly compatibility -->
+<style>
+    [x-cloak] { display: none !important; }
+</style>
+
+<script>
+    document.addEventListener('up:fragment:inserted', function(event) {
+        // Reinitialize Alpine components in the modal
+        if (window.Alpine) {
+            window.Alpine.initTree(event.target);
+        }
+    });
+</script>
+{% endblock %}

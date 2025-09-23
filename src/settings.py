@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     ###### ADD THIRD PARTY APPS ######
     'tailwind',
     'theme',
+    'django_cotton'
 
 ]
 if DEBUG:
@@ -65,6 +66,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
 ]
 if DEBUG:
     #ADD DJANGO_BROWSER_RELOAD MIDDLEWARE ONLY IN DEBUG MODE
@@ -84,6 +86,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'app.context_processors.current_role_context',
             ],
         },
     },
@@ -145,3 +148,5 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+AUTH_USER_MODEL = "app.CustomUser"

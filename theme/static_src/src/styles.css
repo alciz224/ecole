@@ -1,4 +1,313 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+  --color-primary-900: #082f49;
+
+
+  /* Primary */
+  --color-primary-50:  #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+  --color-primary-950: #082f49;
+
+  /* Secondary */
+  --color-secondary-50:  #f0fdfa;
+  --color-secondary-100: #ccfbf1;
+  --color-secondary-200: #99f6e4;
+  --color-secondary-300: #5eead4;
+  --color-secondary-400: #2dd4bf;
+  --color-secondary-500: #14b8a6;
+  --color-secondary-600: #0d9488;
+  --color-secondary-700: #0f766e;
+  --color-secondary-800: #115e59;
+  --color-secondary-900: #134e4a;
+  --color-secondary-950: #042f2e;
+
+  /* Accent */
+  --color-accent-50:  #fffbf5;
+  --color-accent-100: #fef2e2;
+  --color-accent-200: #fde6c2;
+  --color-accent-300: #fbd199;
+  --color-accent-400: #f8b86d;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+  
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+
+  --animate-spin: spin 1s linear infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in: fade-in 0.5s ease-in-out;
+  --animate-slide-in: slide-in 0.3s ease-out;
+  --animate-slide-down: slide-down 0.3s ease-out;
+  --animate-pusle-slow: pusle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-scale: scale-in .5s ease-out;
+}
+
+@keyframes scale-in {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(50px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .5;
+  }
+}
+@keyframes fade-in {
+  0%  {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slide-in {
+  0% {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes slide-down {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full dark:bg-gray-600;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Enhanced Button Utilities */
+
+/* Primary Button */
+.button-primary {
+  @apply px-4 py-2 text-sm font-medium text-white transition duration-300 ease-in-out rounded-lg shadow-lg bg-gradient-to-r from-blue-500 to-blue-600 focus:ring-2 focus:ring-blue-500;
+  transition-property: background-color, border-color, color, box-shadow, transform;
+}
+.button-primary:hover {
+  @apply shadow-xl from-blue-600 to-blue-500;
+  transform: scale(1.10);
+}
+
+/* Primary Outlined */
+.button-primary-outlined {
+  @apply px-4 py-2 text-sm font-medium text-blue-600 transition duration-300 bg-transparent border-2 border-blue-500 rounded-lg shadow hover:bg-blue-50 hover:text-blue-700 hover:shadow-lg focus:ring-2 focus:ring-blue-500;
+}
+.button-primary-outlined:hover {
+  /* Only primary outlined gets scale animation */
+  transform: scale(1.10);
+}
+
+/* Secondary Button */
+.button-secondary {
+  @apply px-4 py-2 text-sm font-medium text-white transition duration-300 ease-in-out rounded-lg shadow-lg bg-gradient-to-r from-gray-500 to-gray-600 focus:ring-2 focus:ring-gray-500;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+.button-secondary:hover {
+  @apply shadow-xl from-gray-600 to-gray-500;
+}
+
+/* Secondary Outlined */
+.button-secondary-outlined {
+  @apply px-4 py-2 text-sm font-medium text-teal-600 transition duration-300 bg-transparent border-2 border-teal-500 rounded-lg shadow hover:bg-teal-50 hover:text-teal-700 hover:shadow-lg focus:ring-2 focus:ring-teal-500;
+}
+
+/* Tertiary Button */
+.button-tertiary {
+  @apply px-4 py-2 text-sm font-medium text-gray-700 transition duration-300 ease-in-out bg-gray-100 rounded-lg shadow focus:ring-2 focus:ring-gray-300;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+.button-tertiary:hover {
+  @apply text-gray-900 bg-gray-200 shadow-md;
+}
+
+/* Tertiary Outlined */
+.button-tertiary-outlined {
+  @apply px-4 py-2 text-sm font-medium text-gray-700 transition duration-300 bg-transparent border-2 border-gray-400 rounded-lg shadow hover:bg-gray-100 hover:text-gray-900 hover:shadow-lg focus:ring-2 focus:ring-gray-400;
+}
+
+/* Success Button */
+.button-success {
+  @apply px-4 py-2 text-sm font-medium text-white transition duration-300 ease-in-out rounded-lg shadow-lg bg-gradient-to-r from-green-500 to-green-600 focus:ring-2 focus:ring-green-500;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+.button-success:hover {
+  @apply shadow-xl from-green-600 to-green-500;
+}
+
+/* Success Outlined */
+.button-success-outlined {
+  @apply px-4 py-2 text-sm font-medium text-green-600 transition duration-300 bg-transparent border-2 border-green-500 rounded-lg shadow hover:bg-green-50 hover:text-green-700 hover:shadow-lg focus:ring-2 focus:ring-green-500;
+}
+
+/* Danger Button */
+.button-danger {
+  @apply px-4 py-2 text-sm font-medium text-white transition duration-300 ease-in-out rounded-lg shadow-lg bg-gradient-to-r from-red-500 to-red-600 focus:ring-2 focus:ring-red-500;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+.button-danger:hover {
+  @apply shadow-xl from-red-600 to-red-500;
+}
+
+/* Danger Outlined */
+.button-danger-outlined {
+  @apply px-4 py-2 text-sm font-medium text-red-600 transition duration-300 bg-transparent border-2 border-red-500 rounded-lg shadow hover:bg-red-50 hover:text-red-700 hover:shadow-lg focus:ring-2 focus:ring-red-500;
+}
+
+/* Warning Button */
+.button-warning {
+  @apply px-4 py-2 text-sm font-medium text-white transition duration-300 ease-in-out rounded-lg shadow-lg bg-gradient-to-r from-yellow-400 to-yellow-500 focus:ring-2 focus:ring-yellow-400;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+.button-warning:hover {
+  @apply shadow-xl from-yellow-500 to-yellow-400;
+}
+
+/* Warning Outlined */
+.button-warning-outlined {
+  @apply px-4 py-2 text-sm font-medium text-yellow-600 transition duration-300 bg-transparent border-2 border-yellow-400 rounded-lg shadow hover:bg-yellow-50 hover:text-yellow-700 hover:shadow-lg focus:ring-2 focus:ring-yellow-400;
+}
+
+/* Info Button */
+.button-info {
+  @apply px-4 py-2 text-sm font-medium text-white transition duration-300 ease-in-out rounded-lg shadow-lg bg-gradient-to-r from-cyan-500 to-cyan-600 focus:ring-2 focus:ring-cyan-500;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+.button-info:hover {
+  @apply shadow-xl from-cyan-600 to-cyan-500;
+}
+
+/* Info Outlined */
+.button-info-outlined {
+  @apply px-4 py-2 text-sm font-medium transition duration-300 bg-transparent border-2 rounded-lg shadow text-cyan-600 border-cyan-500 hover:bg-cyan-50 hover:text-cyan-700 hover:shadow-lg focus:ring-2 focus:ring-cyan-500;
+}
+
+/* Alert Button */
+.button-alert {
+  @apply px-4 py-2 text-sm font-medium text-white transition duration-300 ease-in-out rounded-lg shadow-lg bg-gradient-to-r from-pink-500 to-pink-600 focus:ring-2 focus:ring-pink-500;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+.button-alert:hover {
+  @apply shadow-xl from-pink-600 to-pink-500;
+}
+
+/* Alert Outlined */
+.button-alert-outlined {
+  @apply px-4 py-2 text-sm font-medium text-pink-600 transition duration-300 bg-transparent border-2 border-pink-500 rounded-lg shadow hover:bg-pink-50 hover:text-pink-700 hover:shadow-lg focus:ring-2 focus:ring-pink-500;
+}
+
+/* Only primary button has scale animation on hover */
+.button-primary:hover {
+  transform: scale(1.10);
+}
+
+.label-left {
+  @apply text-left
+}
+.label-center {
+  @apply text-center
+}
+.label-right {
+  @apply text-right
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Focus states */
+.focus-brand {
+  @apply focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.10);
+  }
+  
+  .text-shadow-md {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 15px 35px rgba(0,0,0,0.10), 0 5px 15px rgba(0,0,0,0.07);
+  }
+
+}
 @plugin "daisyui" {
   themes: light --default, dark --prefersdark;
 }

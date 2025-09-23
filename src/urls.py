@@ -16,9 +16,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import TemplateView
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('app.urls')),
+    
+    #============= ROLE BASED URLS ====================
+    path('system/', include('system_admin.urls')),
+    path('teacher/', include('teacher.urls')),
+    path('student/', include('student.urls')),
+    path('school-admin/', include('school_admin.urls')),
+    path('parent/', include('parent.urls')),
+    
+    #============= UTILITIES URLS ====================
     path('__reload__/', include('django_browser_reload.urls'))
 ]

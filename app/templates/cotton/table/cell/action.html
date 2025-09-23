@@ -1,0 +1,8 @@
+<button class="p-2 text-gray-400 transition-all duration-200 rounded-lg dark:text-gray-300 hover:text-blue-600 hover:bg-blue-50" {{ attrs }}>
+    <i class="fas fa-{{ action_icon }}"></i>
+    
+    {% if action_text %}
+        <span>{{ action_text }}</span>
+    {% endif %}
+        
+</button>
